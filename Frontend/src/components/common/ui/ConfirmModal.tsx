@@ -25,13 +25,14 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   confirmText = 'Confirm',
   cancelText = 'Cancel',
   isLoading = false,
-  variant = 'danger',
 }) => {
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
       title={title}
+      subtitle="This action cannot be undone once confirmed."
+      icon={<AlertTriangle size={18} />}
       isDestructive={true}
       footer={
         <>
@@ -45,9 +46,6 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
       }
     >
       <div className="ui-confirm-modal">
-        <div className={`ui-confirm-modal__icon ui-confirm-modal__icon--${variant}`}>
-          <AlertTriangle size={20} />
-        </div>
         <p className="ui-confirm-modal__message">{message}</p>
       </div>
     </Modal>

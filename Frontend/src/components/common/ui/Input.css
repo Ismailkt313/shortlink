@@ -3,53 +3,54 @@
   display: flex;
   align-items: center;
   width: 100%;
-  border-radius: var(--radius-sm);
-  border: 1px solid #e4e4e7;
-  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
   transition: all var(--motion-fast);
 }
 
 .ui-input-wrapper:focus-within {
-  border-color: #18181b;
-  box-shadow: 0 0 0 1px #18181b;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
 .ui-input-wrapper--error {
-  border-color: #ef4444 !important;
+  border-color: var(--destructive) !important;
 }
 
 .ui-input-wrapper--error:focus-within {
-  box-shadow: 0 0 0 1px #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
 }
 
 .ui-input-wrapper--valid {
-  border-color: #16a34a;
+  border-color: var(--primary);
 }
 
 .ui-input-wrapper--valid:focus-within {
-  box-shadow: 0 0 0 1px #16a34a;
+  box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
 .ui-input {
   width: 100%;
-  padding: 9px 12px;
+  padding: 10px 14px;
   background: transparent;
   border: none;
-  color: #18181b;
+  color: var(--foreground);
   outline: none;
   font-size: 14px;
 }
 
 .ui-input::placeholder {
-  color: #a1a1aa;
+  color: var(--foreground-subtle);
 }
 
 .ui-input--has-left {
-  padding-left: 36px;
+  padding-left: 40px;
 }
 
 .ui-input--has-right {
-  padding-right: 36px;
+  padding-right: 40px;
 }
 
 .ui-input__icon {
@@ -57,37 +58,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #71717a;
+  color: var(--foreground-subtle);
   pointer-events: none;
 }
 
 .ui-input__icon--valid {
-  color: #16a34a;
+  color: var(--primary);
 }
 
 .ui-input__icon--left {
-  left: 10px;
+  left: 12px;
 }
 
 .ui-input__icon--right {
-  right: 10px;
+  right: 12px;
 }
 
 .ui-input__toggle-password {
   position: absolute;
-  right: 10px;
+  right: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #71717a;
+  color: var(--foreground-subtle);
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 2px;
+  padding: 4px;
   border-radius: var(--radius-sm);
   transition: color var(--motion-fast);
 }
 
 .ui-input__toggle-password:hover {
-  color: #18181b;
+  color: var(--foreground);
 }

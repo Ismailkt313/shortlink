@@ -18,6 +18,7 @@ export interface DataTableProps<T> {
   emptyDescription?: string;
   emptyAction?: ReactNode;
   keyExtractor: (item: T) => string;
+  getRowClassName?: (item: T, index: number) => string;
 }
 
 export function DataTable<T>({
@@ -28,6 +29,7 @@ export function DataTable<T>({
   emptyDescription = 'There are no records to display.',
   emptyAction,
   keyExtractor,
+  getRowClassName,
 }: DataTableProps<T>) {
   if (isLoading) {
     return (
@@ -89,8 +91,11 @@ export function DataTable<T>({
             </tr>
           </thead>
           <tbody>
-            {data.map((item) => (
-              <tr key={keyExtractor(item)}>
+            {data.map((item, idx) => (
+              <tr
+                key={keyExtractor(item)}
+                className={getRowClassName ? getRowClassName(item, idx) : undefined}
+              >
                 {columns.map((col) => (
                   <td key={col.key}>
                     {col.render ? col.render(item) : (item as any)[col.key]}
@@ -104,8 +109,13 @@ export function DataTable<T>({
 
       {/* Mobile Stacked Card List View (<768px) */}
       <div className="ui-datatable-mobile-list">
-        {data.map((item) => (
-          <div key={keyExtractor(item)} className="ui-datatable-mobile-card ui-surface">
+        {data.map((item, idx) => (
+          <div
+            key={keyExtractor(item)}
+            className={`ui-datatable-mobile-card ui-surface ${
+              getRowClassName ? getRowClassName(item, idx) : ''
+            }`}
+          >
             {columns.map((col) => (
               <div key={col.key} className="ui-datatable-mobile-row">
                 <span className="ui-datatable-mobile-label">{col.header}:</span>

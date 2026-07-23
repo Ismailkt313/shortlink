@@ -3,27 +3,37 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 24px;
+  padding: 56px 24px;
   text-align: center;
 }
 
-.ui-empty-state__icon {
-  color: var(--text-muted);
+.ui-empty-state__icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 16px;
-  opacity: 0.6;
+  box-shadow: var(--shadow-sm);
 }
 
 .ui-empty-state__title {
   font-size: 16px;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 700;
+  color: var(--foreground);
   margin-bottom: 6px;
+  letter-spacing: -0.01em;
 }
 
 .ui-empty-state__description {
-  font-size: 14px;
-  color: var(--text-muted);
-  max-width: 360px;
+  font-size: 13px;
+  color: var(--foreground-muted);
+  max-width: 380px;
+  line-height: 1.5;
   margin-bottom: 20px;
 }
 

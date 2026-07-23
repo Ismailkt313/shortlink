@@ -1,79 +1,81 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { Plus } from 'lucide-react';
-import { PageHeader } from '../components/common/layout/PageHeader';
+import React, { useState, Suspense, lazy } from 'react';
+import { WelcomeHero } from '../components/features/dashboard/WelcomeHero';
 import { OverviewStats } from '../components/features/dashboard/OverviewStats';
 import { QuickShortenCard } from '../components/features/dashboard/QuickShortenCard';
 import { UrlTable } from '../components/features/urls/UrlTable';
-import { CreateUrlModal } from '../components/features/urls/CreateUrlModal';
-import { Button } from '../components/common/ui/Button';
 import { Card } from '../components/common/ui/Card';
-import { urlsApi } from '../api/urls.api';
-import type { UrlItem } from '../types/url.types';
+import { useUrls, useDeleteUrlMutation } from '../hooks/useUrlQueries';
 import { useToast } from '../hooks/useToast';
+import type { UrlItem } from '../types/url.types';
+
+// Component lazy-loading for expensive UI modals
+const CreateUrlModal = lazy(() =>
+  import('../components/features/urls/CreateUrlModal').then((m) => ({
+    default: m.CreateUrlModal,
+  }))
+);
 
 export const DashboardPage: React.FC = () => {
-  const [urls, setUrls] = useState<UrlItem[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const { data: urls = [], isLoading } = useUrls();
+  const deleteMutation = useDeleteUrlMutation();
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const { addToast } = useToast();
 
-  const fetchUrls = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await urlsApi.getUserUrls();
-      setUrls(data);
-    } catch (err: any) {
-      addToast('error', 'Failed to fetch URLs', err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [addToast]);
-
-  useEffect(() => {
-    fetchUrls();
-  }, [fetchUrls]);
-
-  const handleUrlCreated = (newUrl: UrlItem) => {
-    setUrls((prev) => [newUrl, ...prev]);
+  const handleUrlCreated = (_newUrl: UrlItem) => {
+    // React Query cache automatically handles optimistic & fresh data updates
   };
 
   const handleDeleteUrl = async (id: string) => {
     try {
-      await urlsApi.deleteUrl(id);
-      setUrls((prev) => prev.filter((item) => item._id !== id));
-      addToast('success', 'Link Deleted', 'The short link has been permanently removed');
+      await deleteMutation.mutateAsync(id);
+      addToast('success', 'Link Deleted', 'The short link has been removed');
     } catch (err: any) {
       addToast('error', 'Deletion Failed', err.message);
     }
   };
 
+  const totalClicks = urls.reduce((acc, curr) => acc + (curr.clicks || 0), 0);
+  const avgClicks = urls.length > 0 ? (totalClicks / urls.length).toFixed(1) : '0.0';
+
   return (
-    <div>
-      <PageHeader
-        title="Dashboard"
-        subtitle="Overview of your link performance, engagement metrics, and active short links."
-        action={
-          <Button onClick={() => setIsModalOpen(true)} leftIcon={<Plus size={16} />}>
-            New Short Link
-          </Button>
-        }
+    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+      {/* 1. Welcome Hero Section */}
+      <WelcomeHero
+        onCreateClick={() => setIsModalOpen(true)}
+        totalLinksCount={urls.length}
+        totalClicksCount={totalClicks}
+        avgClicksCount={avgClicks}
       />
 
+      {/* 2. Primary Page Action: Quick Create URL */}
+      <QuickShortenCard onUrlCreated={handleUrlCreated} />
+
+      {/* 3. Overview Statistics Grid */}
       <OverviewStats urls={urls} />
 
-      <div style={{ marginBottom: '28px' }}>
-        <QuickShortenCard onUrlCreated={handleUrlCreated} />
-      </div>
-
-      <Card title="Recent Short Links" subtitle="Manage your created URLs and copy shareable links.">
-        <UrlTable urls={urls} isLoading={loading} onDeleteUrl={handleDeleteUrl} />
+      {/* 4. Recent URLs Table Card */}
+      <Card
+        title="Recent Short Links"
+        subtitle="Manage your active URLs, track click analytics, and copy shareable links."
+      >
+        <UrlTable
+          urls={urls}
+          isLoading={isLoading}
+          onDeleteUrl={handleDeleteUrl}
+          pageSize={5}
+        />
       </Card>
 
-      <CreateUrlModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSuccess={handleUrlCreated}
-      />
+      {/* Lazy-loaded Modal */}
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <CreateUrlModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            onSuccess={handleUrlCreated}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -34,14 +34,15 @@ export const Button: React.FC<ButtonProps> = ({
       disabled={disabled || isLoading}
       {...props}
     >
-      {isLoading ? (
-        <Loader2 className="ui-button__spinner" size={size === 'sm' ? 14 : 18} />
-      ) : (
-        <>
-          {leftIcon && <span className="ui-button__icon">{leftIcon}</span>}
-          {children && <span>{children}</span>}
-          {rightIcon && <span className="ui-button__icon">{rightIcon}</span>}
-        </>
+      <span className={clsx('ui-button__content', isLoading && 'ui-button__content--hidden')}>
+        {leftIcon && <span className="ui-button__icon">{leftIcon}</span>}
+        {children && <span>{children}</span>}
+        {rightIcon && <span className="ui-button__icon">{rightIcon}</span>}
+      </span>
+      {isLoading && (
+        <span className="ui-button__loading-overlay">
+          <Loader2 className="ui-button__spinner" size={size === 'sm' ? 14 : 18} />
+        </span>
       )}
     </button>
   );
