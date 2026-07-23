@@ -1,0 +1,31 @@
+.ui-confirm-modal {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ui-confirm-modal__icon {
+  padding: 12px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ui-confirm-modal__icon--danger {
+  background: var(--status-error-bg);
+  color: var(--status-error);
+}
+
+.ui-confirm-modal__icon--warning {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.ui-confirm-modal__message {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-top: 4px;
+}

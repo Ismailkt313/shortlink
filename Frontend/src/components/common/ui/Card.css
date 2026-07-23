@@ -1,0 +1,36 @@
+.ui-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ui-card__header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ui-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ui-card__subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.ui-card__body {
+  padding: 20px;
+  flex: 1;
+}
+
+.ui-card__footer {
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.15);
+  border-top: 1px solid var(--border-color);
+}
