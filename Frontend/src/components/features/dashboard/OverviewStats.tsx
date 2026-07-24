@@ -12,7 +12,6 @@ export const OverviewStats: React.FC<OverviewStatsProps> = ({ urls }) => {
   const totalClicks = urls.reduce((acc, curr) => acc + (curr.clicks || 0), 0);
   const avgClicks = totalLinks > 0 ? (totalClicks / totalLinks).toFixed(1) : '0';
 
-  // Find most clicked link
   const maxClicks = urls.length > 0 ? Math.max(...urls.map((u) => u.clicks || 0)) : 0;
 
   return (

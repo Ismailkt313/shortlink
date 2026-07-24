@@ -66,7 +66,6 @@ export const Modal: React.FC<ModalProps> = ({
     };
   }, []);
 
-  // Keyboard navigation & Focus trap
   useEffect(() => {
     if (!isRendered) return;
 
@@ -101,7 +100,6 @@ export const Modal: React.FC<ModalProps> = ({
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
 
-    // Auto-focus first input or button inside modal
     setTimeout(() => {
       if (containerRef.current) {
         const firstInput = containerRef.current.querySelector<HTMLElement>('input, button:not(.ui-modal__close)');

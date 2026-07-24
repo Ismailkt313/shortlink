@@ -5,6 +5,8 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const APP_CONFIG = {
-  APP_NAME: 'ShortLink Pro',
-  REDIRECT_BASE: 'http://localhost:4000/api/v1/urls/r',
+  APP_NAME: import.meta.env.VITE_APP_NAME || 'ShortLink Pro',
+  REDIRECT_BASE:
+    import.meta.env.VITE_REDIRECT_BASE_URL ||
+    `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api/v1'}/urls/r`,
 } as const;

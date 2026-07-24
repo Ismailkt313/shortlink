@@ -69,7 +69,7 @@ export const UrlTable: React.FC<UrlTableProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: 'var(--foreground-subtle)', display: 'inline-flex' }}
-                title="Test redirect"
+                title="Open link in new tab"
               >
                 <ExternalLink size={13} />
               </a>

@@ -6,9 +6,7 @@ import { UrlTable } from '../components/features/urls/UrlTable';
 import { Card } from '../components/common/ui/Card';
 import { useUrls, useDeleteUrlMutation } from '../hooks/useUrlQueries';
 import { useToast } from '../hooks/useToast';
-import type { UrlItem } from '../types/url.types';
 
-// Component lazy-loading for expensive UI modals
 const CreateUrlModal = lazy(() =>
   import('../components/features/urls/CreateUrlModal').then((m) => ({
     default: m.CreateUrlModal,
@@ -21,9 +19,7 @@ export const DashboardPage: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const { addToast } = useToast();
 
-  const handleUrlCreated = (_newUrl: UrlItem) => {
-    // React Query cache automatically handles optimistic & fresh data updates
-  };
+  const handleUrlCreated = () => {};
 
   const handleDeleteUrl = async (id: string) => {
     try {

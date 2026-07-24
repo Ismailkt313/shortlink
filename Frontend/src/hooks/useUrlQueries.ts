@@ -4,33 +4,23 @@ import type { UrlItem, CreateUrlPayload } from '../types/url.types';
 
 export const URLS_QUERY_KEY = ['urls'];
 
-/**
- * Fetch all user URLs with automatic background caching & stale time optimization.
- */
 export function useUrls() {
   return useQuery<UrlItem[]>({
     queryKey: URLS_QUERY_KEY,
     queryFn: () => urlsApi.getUserUrls(),
-    staleTime: 1000 * 15, // 15s stale time for snappy navigation
+    staleTime: 1000 * 15,
   });
 }
 
-/**
- * Optimistic URL creation mutation for <16ms perceived response time.
- */
 export function useCreateUrlMutation() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (payload: CreateUrlPayload) => urlsApi.createShortUrl(payload),
     onMutate: async (newPayload) => {
-      // Cancel any outgoing refetches so they don't overwrite optimistic update
       await queryClient.cancelQueries({ queryKey: URLS_QUERY_KEY });
-
-      // Snapshot previous value for rollback
       const previousUrls = queryClient.getQueryData<UrlItem[]>(URLS_QUERY_KEY) || [];
 
-      // Optimistically create temp item
       const optimisticItem: UrlItem = {
         _id: `temp-${Date.now()}`,
         originalUrl: newPayload.originalUrl,
@@ -62,9 +52,6 @@ export function useCreateUrlMutation() {
   });
 }
 
-/**
- * Optimistic URL deletion mutation for zero-latency UI removal.
- */
 export function useDeleteUrlMutation() {
   const queryClient = useQueryClient();
 
@@ -74,7 +61,6 @@ export function useDeleteUrlMutation() {
       await queryClient.cancelQueries({ queryKey: URLS_QUERY_KEY });
       const previousUrls = queryClient.getQueryData<UrlItem[]>(URLS_QUERY_KEY) || [];
 
-      // Optimistically remove item from UI immediately
       queryClient.setQueryData<UrlItem[]>(URLS_QUERY_KEY, (old = []) =>
         old.filter((item) => item._id !== idToDelete)
       );

@@ -27,7 +27,6 @@ export class TransformInterceptor<T>
 
     return next.handle().pipe(
       map((data) => {
-        // If data is already null or undefined for NO_CONTENT responses
         if (data === undefined && response.statusCode === 24) {
           return data;
         }

@@ -8,7 +8,6 @@ import { AppLayout } from './components/common/layout/AppLayout';
 import { PageSkeleton } from './components/common/ui/PageSkeleton';
 import './styles/global.css';
 
-// Route-based code-splitting with React.lazy()
 const DashboardPage = lazy(() =>
   import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage }))
 );

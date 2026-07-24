@@ -67,7 +67,7 @@ export const ActionDropdown: React.FC<ActionDropdownProps> = ({
             onClick={() => handleAction(onOpen)}
           >
             <ExternalLink size={14} />
-            <span>Test Redirect</span>
+            <span>Open Link</span>
           </button>
 
           <button

@@ -34,7 +34,6 @@ export const UrlToolbar: React.FC<UrlToolbarProps> = ({
 }) => {
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // "/" keyboard shortcut to focus search input
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (

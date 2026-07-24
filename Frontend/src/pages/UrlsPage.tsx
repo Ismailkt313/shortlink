@@ -6,7 +6,6 @@ import { Card } from '../components/common/ui/Card';
 import { useUrls, useDeleteUrlMutation } from '../hooks/useUrlQueries';
 import { useToast } from '../hooks/useToast';
 import { useDebounce } from '../hooks/useDebounce';
-import type { UrlItem } from '../types/url.types';
 
 const CreateUrlModal = lazy(() =>
   import('../components/features/urls/CreateUrlModal').then((m) => ({
@@ -36,7 +35,6 @@ export const UrlsPage: React.FC = () => {
       );
     });
 
-    // Apply Filter Chips
     if (activeFilter === 'clicks') {
       result = result.filter((url) => (url.clicks || 0) > 0);
     } else if (activeFilter === 'recent') {
@@ -47,7 +45,6 @@ export const UrlsPage: React.FC = () => {
 
     const items = [...result];
 
-    // Apply Sorting
     if (sortBy === 'newest') {
       items.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     } else if (sortBy === 'oldest') {
@@ -59,9 +56,7 @@ export const UrlsPage: React.FC = () => {
     return items;
   }, [urls, debouncedSearch, activeFilter, sortBy]);
 
-  const handleUrlCreated = (_newUrl: UrlItem) => {
-    // React Query cache automatically handles optimistic & fresh data updates
-  };
+  const handleUrlCreated = () => {};
 
   const handleDeleteUrl = async (id: string) => {
     try {
