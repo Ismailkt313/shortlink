@@ -2,18 +2,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   margin-bottom: 24px;
+  flex-wrap: wrap;
 }
 
 .layout-page-header__title {
   font-size: 24px;
   font-weight: 700;
-  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  color: var(--foreground);
 }
 
 .layout-page-header__subtitle {
   font-size: 14px;
-  color: var(--text-muted);
+  color: var(--foreground-muted);
   margin-top: 4px;
 }
 

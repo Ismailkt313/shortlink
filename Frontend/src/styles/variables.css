@@ -1,55 +1,74 @@
 :root {
-  /* Semantic Color Tokens - Crisp Light SaaS Slate/Zinc Theme */
+  /* Semantic Color Tokens - Modern Slate & Emerald SaaS Theme */
   --background: #f8fafc;
   --surface: #ffffff;
   --surface-raised: #f1f5f9;
   --surface-hover: #f8fafc;
+  --surface-glass: rgba(255, 255, 255, 0.88);
 
   --border: #e2e8f0;
   --border-subtle: #cbd5e1;
-  --border-focus: #0f172a;
+  --border-focus: #10b981;
+  --border-color: #e2e8f0;
 
   /* Typography / High-Contrast Text Tokens */
   --foreground: #0f172a;          /* Slate-900 for primary titles and headings */
   --foreground-muted: #475569;    /* Slate-600 for body text & descriptions */
   --foreground-subtle: #64748b;   /* Slate-500 for captions & muted metadata */
 
-  /* Legacy Text Aliases for Full Compatibility */
+  /* Legacy & Semantic Text Aliases */
   --text-primary: #0f172a;
   --text-secondary: #334155;      /* Slate-700 for form labels */
   --text-muted: #64748b;
 
-  --primary: #16a34a;             /* Crisp SaaS Emerald Green */
-  --primary-hover: #15803d;
+  /* Accent Colors - Modern Emerald SaaS Palette */
+  --primary: #10b981;             /* Modern Emerald Green */
+  --primary-hover: #059669;
+  --primary-light: #ecfdf5;
+  --primary-ring: rgba(16, 185, 129, 0.25);
   --primary-accent: #0284c7;
 
-  --destructive: #dc2626;
-  --destructive-hover: #b91c1c;
+  /* Legacy Accent Compatibility */
+  --accent-primary: #10b981;
+  --accent-secondary: #0ea5e9;
+  --accent-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+
+  /* Functional Status Colors */
+  --destructive: #ef4444;
+  --destructive-hover: #dc2626;
   --destructive-bg: #fef2f2;
 
-  --status-error: #dc2626;
-  --status-success: #16a34a;
+  --status-error: #ef4444;
+  --status-success: #10b981;
 
-  --success: #16a34a;
-  --success-bg: #f0fdf4;
+  --success: #10b981;
+  --success-bg: #ecfdf5;
 
-  --warning: #d97706;
+  --warning: #f59e0b;
   --warning-bg: #fffbeb;
 
-  --info: #0284c7;
+  --info: #0ea5e9;
   --info-bg: #f0f9ff;
 
+  /* Standardized Container Width for Perfect SaaS Grid Alignment */
+  --container-max-width: 1200px;
+
   /* Typography */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
 
-  /* Spacing Scale (4px base) */
+  /* Strict 8px Spacing Grid System */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
 
@@ -57,12 +76,14 @@
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
-  /* Minimal Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  /* Premium SaaS Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.2);
 
   /* Motion Tokens */
   --motion-fast: 120ms cubic-bezier(0.16, 1, 0.3, 1);

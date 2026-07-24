@@ -1,28 +1,49 @@
 import React, { useState, type FormEvent } from 'react';
-import { Link2, ArrowRight } from 'lucide-react';
+import { Link2, ArrowRight, Clipboard, X, CheckCircle2, ExternalLink } from 'lucide-react';
 import { Card } from '../../common/ui/Card';
-import { Input } from '../../common/ui/Input';
 import { Button } from '../../common/ui/Button';
 import { CopyButton } from '../../common/ui/CopyButton';
 import { isValidUrl } from '../../../utils/format.util';
 import { useToast } from '../../../hooks/useToast';
-import { urlsApi } from '../../../api/urls.api';
+import { useCreateUrlMutation } from '../../../hooks/useUrlQueries';
 import type { UrlItem } from '../../../types/url.types';
 import { APP_CONFIG } from '../../../constants/app.constants';
+import './QuickShortenCard.css';
 
 export interface QuickShortenCardProps {
-  onUrlCreated: (url: UrlItem) => void;
+  onUrlCreated?: (url: UrlItem) => void;
 }
 
 export const QuickShortenCard: React.FC<QuickShortenCardProps> = ({ onUrlCreated }) => {
   const [originalUrl, setOriginalUrl] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastCreated, setLastCreated] = useState<UrlItem | null>(null);
   const { addToast } = useToast();
+  const createMutation = useCreateUrlMutation();
+
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        setOriginalUrl(text);
+        setErrorMsg(null);
+      }
+    } catch {
+      addToast('info', 'Clipboard Access', 'Please paste the URL using Ctrl+V or Cmd+V');
+    }
+  };
+
+  const handleClear = () => {
+    setOriginalUrl('');
+    setErrorMsg(null);
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!originalUrl) {
+    setErrorMsg(null);
+
+    if (!originalUrl.trim()) {
+      setErrorMsg('Please enter a valid destination URL');
       addToast('error', 'Validation Error', 'Please enter a URL');
       return;
     }
@@ -33,21 +54,20 @@ export const QuickShortenCard: React.FC<QuickShortenCardProps> = ({ onUrlCreated
     }
 
     if (!isValidUrl(urlToSubmit)) {
+      setErrorMsg('Invalid URL format. Example: https://example.com');
       addToast('error', 'Validation Error', 'Please enter a valid URL starting with http:// or https://');
       return;
     }
 
-    setLoading(true);
     try {
-      const created = await urlsApi.createShortUrl({ originalUrl: urlToSubmit });
+      const created = await createMutation.mutateAsync({ originalUrl: urlToSubmit });
       setLastCreated(created);
       setOriginalUrl('');
-      onUrlCreated(created);
+      if (onUrlCreated) onUrlCreated(created);
       addToast('success', 'URL Shortened!', 'Your short link is ready to share');
     } catch (err: any) {
+      setErrorMsg(err.message || 'Failed to shorten URL');
       addToast('error', 'Creation Failed', err.message);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -61,33 +81,83 @@ export const QuickShortenCard: React.FC<QuickShortenCardProps> = ({ onUrlCreated
       subtitle="Transform long URLs into clean, trackable short links instantly."
       className="quick-shorten-card"
     >
-      <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '12px' }}>
-        <Input
-          type="text"
-          value={originalUrl}
-          onChange={(e) => setOriginalUrl(e.target.value)}
-          placeholder="Paste your long link here (e.g. https://github.com/...)"
-          leftIcon={<Link2 size={16} />}
-        />
-        <Button type="submit" isLoading={loading} rightIcon={<ArrowRight size={16} />}>
-          Shorten
+      <form onSubmit={handleSubmit} className="quick-shorten-form">
+        <div className="quick-shorten-input-wrapper">
+          <div className="quick-shorten-left-icon">
+            <Link2 size={18} />
+          </div>
+
+          <input
+            type="text"
+            className={`quick-shorten-input ${errorMsg ? 'quick-shorten-input--error' : ''}`}
+            value={originalUrl}
+            onChange={(e) => {
+              setOriginalUrl(e.target.value);
+              if (errorMsg) setErrorMsg(null);
+            }}
+            placeholder="Paste long link here (e.g. https://github.com/facebook/react)..."
+          />
+
+          <div className="quick-shorten-right-actions">
+            {originalUrl ? (
+              <button
+                type="button"
+                className="quick-shorten-icon-btn"
+                onClick={handleClear}
+                title="Clear input"
+              >
+                <X size={15} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="quick-shorten-icon-btn"
+                onClick={handlePaste}
+                title="Paste from clipboard"
+              >
+                <Clipboard size={15} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          isLoading={createMutation.isPending}
+          rightIcon={<ArrowRight size={18} />}
+          className="quick-shorten-submit-btn"
+        >
+          Shorten Link
         </Button>
       </form>
 
+      {errorMsg && <p className="quick-shorten-error-text">{errorMsg}</p>}
+
       {lastCreated && (
-        <div style={{ marginTop: '16px', padding: '14px 18px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div>
-            <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>Short Link Ready:</span>
-            <a
-              href={shortUrlString}
-              target="_blank"
-              rel="noreferrer"
-              style={{ fontWeight: 600, fontSize: '15px', color: 'var(--accent-secondary)' }}
-            >
-              {shortUrlString}
-            </a>
+        <div className="quick-shorten-success animate-fade-in">
+          <div className="quick-shorten-success__left">
+            <div className="quick-shorten-success__badge">
+              <CheckCircle2 size={16} />
+              <span>Link Ready</span>
+            </div>
+            <div className="quick-shorten-success__details">
+              <span className="quick-shorten-success__label">Short Link:</span>
+              <a
+                href={shortUrlString}
+                target="_blank"
+                rel="noreferrer"
+                className="quick-shorten-success__link"
+              >
+                {shortUrlString}
+                <ExternalLink size={13} />
+              </a>
+            </div>
           </div>
-          <CopyButton textToCopy={shortUrlString} />
+          <div className="quick-shorten-success__right">
+            <CopyButton textToCopy={shortUrlString} size="md" />
+          </div>
         </div>
       )}
     </Card>

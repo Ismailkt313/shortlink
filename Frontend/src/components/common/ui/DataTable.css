@@ -5,6 +5,10 @@
 .ui-datatable-wrapper {
   width: 100%;
   overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .ui-datatable {
@@ -14,26 +18,28 @@
 }
 
 .ui-datatable th {
-  padding: 12px 16px;
-  font-size: 12px;
+  padding: 14px 18px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--foreground-muted);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.05em;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-raised);
 }
 
 .ui-datatable td {
-  padding: 12px 16px;
-  font-size: 14px;
+  padding: 14px 18px;
+  font-size: 13px;
   color: var(--foreground);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
 
 .ui-datatable tbody tr {
-  transition: background var(--motion-fast);
+  transition: background 150ms ease;
+  animation: rowFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
 }
 
 .ui-datatable tbody tr:hover {
@@ -44,11 +50,22 @@
   border-bottom: none;
 }
 
+@keyframes rowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Mobile Stacked Card View (<768px) */
 .ui-datatable-mobile-list {
   display: none;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 12px;
 }
 
 @media (max-width: 767px) {
@@ -62,9 +79,14 @@
 
 .ui-datatable-mobile-card {
   padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  animation: rowFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .ui-datatable-mobile-row {
@@ -75,14 +97,14 @@
 }
 
 .ui-datatable-mobile-label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--foreground-muted);
   text-transform: uppercase;
 }
 
 .ui-datatable-mobile-value {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--foreground);
   text-align: right;
 }

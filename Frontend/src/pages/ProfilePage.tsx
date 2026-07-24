@@ -7,10 +7,10 @@ export const ProfilePage: React.FC = () => {
   const { user } = useAuth();
 
   return (
-    <div>
+    <div className="animate-fade-in">
       <PageHeader
-        title="User Profile"
-        subtitle="View and manage your account details and authentication information."
+        title="Account Profile & Settings"
+        subtitle="Manage your personal profile, credentials, and security overview."
       />
       <UserProfileCard profile={user} />
     </div>
