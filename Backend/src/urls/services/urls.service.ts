@@ -3,6 +3,7 @@ import {
   Inject,
   NotFoundException,
   ForbiddenException,
+  ConflictException,
 } from '@nestjs/common';
 import { URL_REPOSITORY } from '../constants/urls.constants';
 import type {
@@ -22,6 +23,16 @@ export class UrlsService {
     originalUrl: string,
     userId: string,
   ): Promise<IUrlEntity> {
+    const existingUrl = await this.urlsRepository.findByOriginalUrlAndUserId(
+      originalUrl,
+      userId,
+    );
+    if (existingUrl) {
+      throw new ConflictException(
+        'A short link for this destination URL already exists in your account',
+      );
+    }
+
     let shortCode = generateShortCode(7);
     let attempts = 0;
     const maxAttempts = 5;

@@ -45,6 +45,20 @@ export class MongoUrlsRepository implements IUrlsRepository {
     return urlDocs.map((doc) => doc.toObject());
   }
 
+  async findByOriginalUrlAndUserId(
+    originalUrl: string,
+    userId: string,
+  ): Promise<IUrlEntity | null> {
+    if (!Types.ObjectId.isValid(userId)) return null;
+    const urlDoc = await this.urlModel
+      .findOne({
+        originalUrl,
+        userId: new Types.ObjectId(userId),
+      })
+      .exec();
+    return urlDoc ? urlDoc.toObject() : null;
+  }
+
   async incrementClicks(id: string): Promise<IUrlEntity | null> {
     if (!Types.ObjectId.isValid(id)) return null;
     const updatedDoc = await this.urlModel

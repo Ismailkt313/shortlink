@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { NotFoundException, ForbiddenException } from '@nestjs/common';
+import { NotFoundException, ForbiddenException, ConflictException } from '@nestjs/common';
 import { UrlsService } from './urls.service';
 import { URL_REPOSITORY } from '../constants/urls.constants';
 import { IUrlsRepository } from '../interfaces/urls-repository.interface';
@@ -14,6 +14,7 @@ describe('UrlsService', () => {
       findByShortCode: jest.fn(),
       findById: jest.fn(),
       findByUserId: jest.fn(),
+      findByOriginalUrlAndUserId: jest.fn(),
       incrementClicks: jest.fn(),
       deleteById: jest.fn(),
     };
@@ -33,6 +34,7 @@ describe('UrlsService', () => {
   });
 
   it('should create short URL', async () => {
+    repository.findByOriginalUrlAndUserId.mockResolvedValue(null);
     repository.findByShortCode.mockResolvedValue(null);
     repository.create.mockResolvedValue({
       _id: 'url_1',
@@ -46,6 +48,20 @@ describe('UrlsService', () => {
 
     expect(repository.create).toHaveBeenCalled();
     expect(result.originalUrl).toBe('https://google.com');
+  });
+
+  it('should throw ConflictException if originalUrl already exists for user', async () => {
+    repository.findByOriginalUrlAndUserId.mockResolvedValue({
+      _id: 'url_1',
+      originalUrl: 'https://google.com',
+      shortCode: 'abc1234',
+      userId: 'user_1' as any,
+      clicks: 0,
+    });
+
+    await expect(
+      service.createShortUrl('https://google.com', 'user_1'),
+    ).rejects.toThrow(ConflictException);
   });
 
   it('should resolve short code and increment click count', async () => {

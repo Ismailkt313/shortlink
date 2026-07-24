@@ -19,6 +19,10 @@ export interface IUrlsRepository {
   findByShortCode(shortCode: string): Promise<IUrlEntity | null>;
   findById(id: string): Promise<IUrlEntity | null>;
   findByUserId(userId: string): Promise<IUrlEntity[]>;
+  findByOriginalUrlAndUserId(
+    originalUrl: string,
+    userId: string,
+  ): Promise<IUrlEntity | null>;
   incrementClicks(id: string): Promise<IUrlEntity | null>;
   deleteById(id: string, userId: string): Promise<boolean>;
 }
