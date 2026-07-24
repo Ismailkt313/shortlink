@@ -10,7 +10,6 @@ import {
   ChevronDown,
   Menu,
   X,
-  ExternalLink,
   ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../../../hooks/useAuth';
@@ -196,16 +195,6 @@ export const Header: React.FC<HeaderProps> = ({
                   <Link2 size={15} />
                   <span>My Short URLs</span>
                 </button>
-
-                <a
-                  href={`${APP_CONFIG.REDIRECT_BASE}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="header-dropdown__item"
-                >
-                  <ExternalLink size={15} />
-                  <span>Redirect Service API</span>
-                </a>
 
                 <div className="header-dropdown__divider" />
 
