@@ -1,0 +1,351 @@
+/* Clean Light SaaS Theme (#F8FAFC) */
+.saas-auth-page-wrapper {
+  height: 100vh;
+  max-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+/* Split-screen 2-Column Grid (Desktop ≥1024px) */
+.saas-auth-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  max-width: 1080px;
+  width: 100%;
+  align-items: center;
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.saas-auth-split-grid--reverse .saas-auth-welcome-column {
+  order: 2;
+}
+
+.saas-auth-split-grid--reverse .saas-auth-form-column {
+  order: 1;
+}
+
+.saas-auth-form-column {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.saas-auth-welcome-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.saas-auth-welcome-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.saas-auth-welcome-headline {
+  font-size: 30px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.saas-auth-welcome-desc {
+  font-size: 14px;
+  color: #475569;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* Inline Server Error Banner */
+.saas-auth-server-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  animation: fadeIn 150ms ease-out forwards;
+}
+
+/* Smooth Mode Switching Animations */
+.saas-auth-fade-enter {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.saas-auth-fade-exit {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.99);
+  transition: opacity 180ms ease-in, transform 180ms ease-in;
+}
+
+/* White Form Card */
+.saas-auth-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  padding: 32px 28px;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Auth Header & Natural Logo */
+.saas-auth-header {
+  margin-bottom: 20px;
+}
+
+.saas-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.saas-auth-logo-icon {
+  color: #16a34a;
+}
+
+.saas-auth-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.saas-auth-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.4px;
+  margin-bottom: 4px;
+}
+
+.saas-auth-subtitle {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* Feature Checkmark Bullet Points */
+.saas-feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.saas-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.saas-feature-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #dcfce7;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Social Proof Stats Block */
+.saas-auth-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 8px;
+}
+
+.saas-stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.saas-stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.saas-stat-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Form Controls & Form Layout */
+.saas-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saas-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.saas-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.saas-forgot-link {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.saas-forgot-link:hover {
+  text-decoration: underline;
+}
+
+.saas-auth-switch {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.saas-auth-switch-btn {
+  color: #16a34a;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.saas-auth-switch-btn:hover {
+  text-decoration: underline;
+}
+
+/* Desktop vs Mobile Toggle */
+.saas-auth-mobile-wrapper {
+  display: none;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Mobile 3D Card Flip (<1024px) */
+@media (max-width: 1023px) {
+  .saas-auth-page-wrapper {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 32px 20px;
+  }
+
+  .saas-auth-split-grid {
+    display: none;
+  }
+
+  .saas-auth-mobile-wrapper {
+    display: block;
+    perspective: 1000px;
+  }
+
+  .saas-auth-flip-card {
+    position: relative;
+    width: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .saas-auth-flip-card--flipped {
+    transform: rotateY(180deg);
+  }
+
+  .saas-auth-flip-face {
+    width: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .saas-auth-flip-front {
+    z-index: 2;
+    transform: rotateY(0deg);
+  }
+
+  .saas-auth-flip-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: rotateY(180deg);
+  }
+
+  .saas-auth-mobile-header-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+
+  .saas-auth-info-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #16a34a;
+    background: #dcfce7;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .saas-auth-mobile-back-header {
+    margin-bottom: 12px;
+  }
+
+  .saas-auth-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .saas-auth-mobile-info-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 28px 24px;
+  }
+}

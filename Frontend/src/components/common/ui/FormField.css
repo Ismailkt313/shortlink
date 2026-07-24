@@ -1,0 +1,35 @@
+.ui-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.ui-form-field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.ui-form-field__required {
+  color: #dc2626;
+  margin-left: 3px;
+}
+
+.ui-form-field__feedback-slot {
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.ui-form-field__error {
+  font-size: 12px;
+  font-weight: 500;
+  color: #dc2626;
+  animation: fadeIn 120ms ease-out forwards;
+}
+
+.ui-form-field__hint {
+  font-size: 12px;
+  color: #64748b;
+}

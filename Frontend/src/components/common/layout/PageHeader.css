@@ -1,0 +1,24 @@
+.layout-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.layout-page-header__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.layout-page-header__subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.layout-page-header__action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

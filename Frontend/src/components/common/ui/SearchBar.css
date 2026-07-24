@@ -1,0 +1,19 @@
+.ui-search-bar {
+  width: 100%;
+  max-width: 320px;
+}
+
+.ui-search-bar__clear {
+  color: var(--text-muted);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.ui-search-bar__clear:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}

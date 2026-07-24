@@ -1,0 +1,72 @@
+.saas-submit-btn {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  background-color: #16a34a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 150ms ease;
+  user-select: none;
+  margin-top: 4px;
+}
+
+.saas-submit-btn:hover:not(:disabled) {
+  background-color: #15803d;
+}
+
+.saas-submit-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.saas-submit-btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.saas-submit-btn--success {
+  background-color: #15803d !important;
+}
+
+.saas-submit-btn--error {
+  background-color: #dc2626 !important;
+}
+
+.saas-submit-btn__loader-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.saas-submit-btn__progress-line {
+  position: absolute;
+  left: -100%;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.9);
+  animation: progressLine 1.2s infinite ease-in-out;
+}
+
+.saas-submit-btn__success-content,
+.saas-submit-btn__error-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: fadeIn 150ms ease-out forwards;
+}
+
+@keyframes progressLine {
+  0% { left: -100%; width: 30%; }
+  50% { left: 30%; width: 60%; }
+  100% { left: 100%; width: 100%; }
+}

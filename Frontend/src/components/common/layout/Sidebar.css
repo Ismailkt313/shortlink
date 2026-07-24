@@ -1,0 +1,116 @@
+.layout-sidebar {
+  width: 240px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+  transition: transform var(--motion-base);
+}
+
+.layout-sidebar__brand {
+  height: 56px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.layout-sidebar__logo-icon {
+  color: var(--primary);
+}
+
+.layout-sidebar__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--foreground);
+  letter-spacing: -0.2px;
+  flex: 1;
+}
+
+.layout-sidebar__close-mobile {
+  display: none;
+  color: var(--foreground-muted);
+}
+
+.layout-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 8px;
+}
+
+.layout-sidebar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--foreground-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--motion-fast);
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.layout-sidebar__link:hover {
+  color: var(--foreground);
+  background: var(--surface-raised);
+}
+
+.layout-sidebar__link--active {
+  color: var(--foreground);
+  background: var(--surface-raised);
+}
+
+.layout-sidebar__link--active::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  background: var(--primary-accent);
+  border-radius: 0 2px 2px 0;
+}
+
+.layout-sidebar__icon {
+  display: flex;
+  align-items: center;
+}
+
+.layout-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .layout-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1200;
+    transform: translateX(-100%);
+  }
+
+  .layout-sidebar--open {
+    transform: translateX(0);
+  }
+
+  .layout-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1100;
+  }
+
+  .layout-sidebar__close-mobile {
+    display: flex;
+  }
+}
