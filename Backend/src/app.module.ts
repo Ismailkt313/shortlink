@@ -5,6 +5,7 @@ import { DatabaseConfig } from './config/database.config';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { UrlsModule } from './urls/urls.module';
+import { HealthModule } from './health/health.module';
 
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
@@ -17,6 +18,7 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     AuthModule,
     UsersModule,
     UrlsModule,
+    HealthModule,
   ],
   providers: [
     {
